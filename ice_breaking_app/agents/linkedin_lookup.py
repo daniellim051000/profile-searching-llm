@@ -31,7 +31,7 @@ def lookup(name: str) -> str:
 
     tools_for_agent = [
         Tool(
-            name="Crawl Google 4 Linkedin profile page",
+            name="Crawl Google for Linkedin profile page",
             func=get_profile_url_tavily,
             description="useful for when you need get the Linkedin Page URL",
         )

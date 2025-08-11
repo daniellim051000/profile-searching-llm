@@ -35,9 +35,7 @@ def ice_break_with(name: str) -> str:
     # llm = ChatOllama(temperature=0, model="gemma3:12b")
 
     chain = summary_prompt_template | llm | StrOutputParser()
-    linkedin_data = scrape_linkedin_profile(
-        profile_url="https://www.linkedin.com/in/daniellim0510/"
-    )
+
     res = chain.invoke(input={"information": linkedin_data})
 
     print(res)
@@ -46,4 +44,4 @@ def ice_break_with(name: str) -> str:
 if __name__ == "__main__":
     load_dotenv()
     print("Ice Break Enter")
-    ice_break_with(name="Daniel Lim Zheng Yu")
+    ice_break_with(name="Daniel Lim")
