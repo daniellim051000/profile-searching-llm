@@ -28,13 +28,12 @@ def scrape_linkedin_profile(profile_url: str, mock: bool = False):
 
     data = response.json().get("person")
 
-    data = {
-        k: v
-        for k, v in data.items()
-        if v not in ([], "", "", None) and k not in ["certifications"]
-    }
+    # data = {
+    #     k: v
+    #     for k, v in data.items()
+    #     if v not in ([], "", "", None) and k not in ["certifications"]
+    # }
 
-    print(data)
     return data
 
 
