@@ -34,6 +34,9 @@ def scrape_linkedin_profile(profile_url: str, mock: bool = False):
     #     if v not in ([], "", "", None) and k not in ["certifications"]
     # }
 
+    print("====== Person Data here =======")
+    print(data)
+
     return data
 
 

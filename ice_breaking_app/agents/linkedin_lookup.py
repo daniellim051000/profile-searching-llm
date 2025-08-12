@@ -20,8 +20,10 @@ def lookup(name: str) -> str:
         temperature=0,
     )
 
+    # llm = ChatOllama(temperature=0, model="gemma3:12b")
+
     template = """
-    Given the full name {name_of_person} I want you to get it me a link to their linkedin profile page.
+    Given the full name {name_of_person} I want you to get it me a link to their linkedin, twitter, facebook and other social media profile page.
     Your answer should contain only a URL
     """
 
@@ -44,6 +46,9 @@ def lookup(name: str) -> str:
     result = agent_executor.invoke(
         input={"input": prompt_template.format_prompt(name_of_person=name)}
     )
+
+    print("===== Search Result =====")
+    print(result)
 
     profile_url = result["output"]
     return profile_url
