@@ -2,11 +2,11 @@ import os
 from dotenv import load_dotenv
 
 from langchain_core.prompts import PromptTemplate
-from langchain_core.output_parsers import StrOutputParser
 from langchain_openai import AzureChatOpenAI
 
 from third_parties.linkedin import scrape_linkedin_profile
 from agents.linkedin_lookup import lookup as linkedin_lookup_agent
+from output_parser import summary_parser
 
 load_dotenv()
 
@@ -19,10 +19,17 @@ def ice_break_with(name: str) -> str:
         given the linkedin information {information} about a person from i want you to create:
         1. a short summary
         2. two interesting facts about them
+
+        use information from Linkedin
+        \n {format_instructions}
     """
 
     summary_prompt_template = PromptTemplate(
-        input_variables="information", template=summary_template
+        input_variables="information",
+        template=summary_template,
+        partial_variables={
+            "format_instructions": summary_parser.get_format_instructions()
+        },
     )
 
     llm = AzureChatOpenAI(
@@ -34,7 +41,9 @@ def ice_break_with(name: str) -> str:
 
     # llm = ChatOllama(temperature=0, model="gemma3:12b")
 
-    chain = summary_prompt_template | llm | StrOutputParser()
+    # chain = summary_prompt_template | llm | StrOutputParser()
+
+    chain = summary_prompt_template | llm | summary_parser
 
     res = chain.invoke(input={"information": linkedin_data})
 
@@ -44,4 +53,4 @@ def ice_break_with(name: str) -> str:
 if __name__ == "__main__":
     load_dotenv()
     print("Ice Break Enter")
-    ice_break_with(name="Daniel Lim")
+    ice_break_with(name="Daniel Lim Zheng Yu Full Stack Engineer")
