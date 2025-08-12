@@ -7,7 +7,12 @@ A Python learning project focused on Large Language Model (LLM) development usin
 ```
 llm-udemy/
 ├── ice_breaking_app/           # Main application
+│   ├── app.py                 # Flask web application
 │   ├── ice_breaker.py         # Main ice breaker logic
+│   ├── agents/                # AI agents for data lookup
+│   │   └── linkedin_lookup.py # LinkedIn profile URL finder
+│   ├── templates/             # HTML templates for web interface
+│   │   └── index.html         # Main web page template
 │   └── third_parties/         # External service integrations
 │       ├── __init__.py
 │       └── linkedin.py        # LinkedIn profile scraping
@@ -20,16 +25,20 @@ llm-udemy/
 
 ## Features
 
+- **Web Interface**: Flask-based web application for easy interaction
 - **LinkedIn Profile Analysis**: Scrapes LinkedIn profiles using the Scrapin.io API
-- **AI-Powered Summaries**: Uses Ollama with Gemma 3 model to generate personalized summaries
-- **Interesting Facts**: Extracts two interesting facts about the person
+- **Intelligent Profile Lookup**: AI agent finds LinkedIn and social media profiles by name
+- **AI-Powered Summaries**: Uses Azure OpenAI or Ollama models to generate detailed summaries
+- **Structured Output**: Returns parsed summary with five interesting facts
+- **Profile Photos**: Displays profile photos when available
 - **Mock Mode**: Supports testing with sample data
 
 ## Prerequisites
 
 - Python 3.13+
-- Ollama with Gemma 3 12B model installed
+- Azure OpenAI or Ollama with Gemma 3 12B model installed
 - Scrapin.io API key (for LinkedIn scraping)
+- Tavily API key (for profile URL search)
 
 ## Installation
 
@@ -74,9 +83,20 @@ llm-udemy/
 
 ## Usage
 
-### Ice Breaking App
+### Web Application
 
-Run the main ice breaker application:
+Start the Flask web server:
+
+```bash
+cd ice_breaking_app
+python app.py
+```
+
+Then open your browser to `http://localhost:5000` to access the web interface.
+
+### Command Line Interface
+
+Run the ice breaker directly from command line:
 
 ```bash
 cd ice_breaking_app
@@ -84,9 +104,11 @@ python ice_breaker.py
 ```
 
 The app will:
-1. Scrape the specified LinkedIn profile
-2. Generate an AI-powered summary
-3. Extract two interesting facts about the person
+1. Use AI agent to find the person's LinkedIn profile by name
+2. Scrape the LinkedIn profile data
+3. Generate a detailed AI-powered summary
+4. Extract five interesting facts about the person
+5. Return profile photo URL if available
 
 ### Learning Examples
 
@@ -108,9 +130,11 @@ python linkedin.py
 
 ## Key Dependencies
 
+- **Flask** (3.1.1): Web framework for the user interface
 - **LangChain** (0.3.27): Core framework for LLM applications
+- **LangChain OpenAI** (0.3.29): Azure OpenAI integration
 - **LangChain Ollama** (0.3.6): Ollama integration for local LLMs
-- **Pydantic** (2.11.7): Data validation and parsing
+- **Pydantic** (2.11.7): Data validation and structured output parsing
 - **Requests** (2.32.4): HTTP library for API calls
 - **Python-dotenv** (1.1.1): Environment variable management
 
@@ -120,6 +144,7 @@ The application uses environment variables for configuration. All available opti
 
 ### Required
 - `SCRAPIN_API_KEY`: API key for Scrapin.io LinkedIn scraping service
+- `TAVILY_API_KEY`: API key for Tavily search service (profile URL lookup)
 
 ### Optional (choose based on your LLM provider)
 - `OPENAI_API_KEY`: For using OpenAI models (GPT-4, GPT-3.5-turbo)
@@ -136,29 +161,39 @@ The application uses environment variables for configuration. All available opti
 
 ## Example Output
 
-The ice breaker generates output like:
+The ice breaker generates structured output like:
 ```
-**Summary**: [Person's name] is a [profession] with [years] of experience...
+Summary: [Detailed summary of the person's professional background and achievements]
 
-**Interesting Facts**:
+Facts:
 1. [First interesting fact about the person]
 2. [Second interesting fact about the person]
+3. [Third interesting fact about the person]
+4. [Fourth interesting fact about the person]
+5. [Fifth interesting fact about the person]
 ```
+
+The web interface displays this information in a user-friendly format with the person's profile photo when available.
 
 ## Development
 
 This is a learning project demonstrating:
 
+- **Web Development**: Flask-based web applications with HTML templates
 - **LangChain Framework**: Building LLM-powered applications
+- **AI Agents**: ReAct agents for intelligent profile lookup
+- **Structured Output**: Pydantic models for reliable data parsing
 - **Prompt Engineering**: Creating effective prompts for AI models
-- **External API Integration**: Working with third-party services
+- **External API Integration**: Working with multiple third-party services
 - **Local LLM Usage**: Using Ollama for privacy-focused AI applications
 - **Data Processing**: Parsing and filtering LinkedIn profile data
 
 ## API Services
 
 - **Scrapin.io**: Used for LinkedIn profile scraping
-- **Ollama**: Local LLM inference with Gemma 3 model
+- **Tavily**: Used for intelligent profile URL search
+- **Azure OpenAI**: Cloud-based LLM inference
+- **Ollama**: Local LLM inference with Gemma 3 model (alternative)
 
 ## License
 
